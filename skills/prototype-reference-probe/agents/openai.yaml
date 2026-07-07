@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prototype Reference Probe"
+  short_description: "Explore options with prototypes and references"
+  default_prompt: "Use $prototype-reference-probe to explore options before implementation."

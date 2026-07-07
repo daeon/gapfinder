@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unknowns Blindspot Pass"
+  short_description: "Surface unknowns before agent work"
+  default_prompt: "Use $unknowns-blindspot-pass to find the unknown unknowns before I start this task."

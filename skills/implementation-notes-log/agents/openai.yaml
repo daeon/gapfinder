@@ -1,0 +1,4 @@
+interface:
+  display_name: "Implementation Notes Log"
+  short_description: "Track deviations while coding"
+  default_prompt: "Use $implementation-notes-log while implementing this change and log important deviations."

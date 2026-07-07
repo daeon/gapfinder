@@ -1,0 +1,4 @@
+interface:
+  display_name: "Change Explainer Quiz"
+  short_description: "Explain changes and test understanding"
+  default_prompt: "Use $change-explainer-quiz to package this change into an explainer and quiz me on it."
