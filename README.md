@@ -84,3 +84,9 @@ Do not copy `skills/README.md` as a skill. It is just the directory guide.
 The pack is unified under `skills/`, but the skills remain split by phase so each one has a clean trigger. `$unknowns-first` is the orchestrator; the other skills are tactical phase skills.
 
 The original zip and extracted review material were used as source material, not as a second install track.
+
+## EngineeringTeam Integration
+
+Standalone usage is unchanged: install these skills and invoke `$unknowns-first` or a phase skill directly when you want unknowns-first routing.
+
+When used alongside EngineeringTeam, gapfinder should be treated as an optional pre-intake unknowns layer. EngineeringTeam remains the primary router, owns risk/autonomy classification, and keeps its existing artifact system. Gapfinder-style outputs should map into EngineeringTeam artifacts such as Intake, Alignment Audit, Evidence Ledger, Implementation Gate, Run Ledger, Verification Report, and Final Report instead of creating a parallel workflow.

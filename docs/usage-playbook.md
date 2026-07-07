@@ -14,6 +14,12 @@ The unknowns-first workflow is meant to improve judgment, not add ceremony. Use 
 | Long-running work, handoff, discovered edge cases, plan drift | `$implementation-notes-log` |
 | Finished work, review, PR, merge confidence, stakeholder explanation | `$change-explainer-quiz` |
 
+## Standalone Or EngineeringTeam-Integrated
+
+Standalone usage remains the default for this pack: call `$unknowns-first` as the orchestrator, or call a tactical phase skill directly.
+
+When an agent is using EngineeringTeam, use these skills as an optional pre-intake ambiguity layer only. EngineeringTeam should still decide the route, risk level, specialist panel, implementation gate, verification strategy, and final report. Unknowns-first findings should feed EngineeringTeam's normal artifacts rather than replacing them.
+
 ## When To Skip
 
 Skip the workflow for tiny, obvious, reversible tasks:
