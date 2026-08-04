@@ -1,5 +1,0 @@
-interface:
-  display_name: "Unknowns First"
-  short_description: "Route work through the right unknowns phase"
-  default_prompt: "Use $unknowns-first to route this task through the smallest useful unknowns-first workflow."
-
