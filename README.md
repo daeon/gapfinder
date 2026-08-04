@@ -1,6 +1,6 @@
 # Gapfinder Agent Skills
 
-Gapfinder is a lean Codex skill pack for finding assumptions that become expensive when discovered late. It routes non-trivial work through the smallest useful discovery, question, prototype, planning, implementation, or review pattern without turning routine edits into ceremony.
+Gapfinder is a lean Codex skill pack for finding assumptions that become expensive when discovered late. It routes non-trivial work through the smallest useful discovery, question, prototype, planning, or implementation pattern without turning routine edits into ceremony.
 
 ## What Is Here
 
@@ -22,19 +22,17 @@ flowchart LR
     B --> D["Inline high-impact question"]
     B --> E["$prototype-probe"]
     B --> F["$risk-first-plan"]
-    F --> G["Optional implementation notes"]
-    G --> H["Inline merge-readiness explainer"]
 ```
 
 ## Canonical Skills
 
 | Skill | Use When |
 |---|---|
-| `$gapfinder` | You need the smallest useful discovery phase, implementation notes, or merge-readiness explanation. |
+| `$gapfinder` | You need the smallest useful discovery phase and high-impact assumption filter. |
 | `$risk-first-plan` | You need a plan led by decisions likely to change the architecture, data, interfaces, UX, or behavior. |
 | `$prototype-probe` | You need concrete options, references, mockups, or disposable prototypes before implementation. |
 
-The blindspot pass, architecture-question filter, implementation-notes pattern, and change explainer are intentionally consolidated into `$gapfinder`; they are not separate installable skills.
+The blindspot pass and architecture-question filter are intentionally consolidated into `$gapfinder`; only the three active skills above are installable.
 
 ## Fast Start
 
@@ -50,7 +48,7 @@ For a decision-heavy implementation:
 
 ```text
 Use $gapfinder, then $risk-first-plan if the work needs an explicit plan.
-Record only material deviations during implementation and finish with behavior preserved, behavior changed, verification, and remaining risk.
+Implement with conservative defaults, verify the result, and report remaining risks.
 Task: ...
 ```
 

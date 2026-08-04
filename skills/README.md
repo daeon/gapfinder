@@ -4,7 +4,7 @@ This is the canonical install-ready directory. It contains exactly three skill f
 
 | Skill | Role |
 |---|---|
-| `$gapfinder` | Consolidated router, unknowns pass, high-impact question filter, optional implementation notes, and merge-readiness explainer. |
+| `$gapfinder` | Consolidated router, unknowns pass, and high-impact question filter. |
 | `$risk-first-plan` | Decision-first implementation planning. |
 | `$prototype-probe` | Optional concrete exploration with references and disposable prototypes. |
 
