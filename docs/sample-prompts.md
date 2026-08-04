@@ -57,23 +57,11 @@ Proceed only to planning. Put mechanical refactors at the bottom and call out wh
 Task: ...
 ```
 
-## Implementation And Completion
-
-```text
-Use $gapfinder during implementation.
-If an edge case forces a deviation, choose the conservative reversible option and record it under Deviations. Also record tests skipped and why, human judgment needed, and follow-up risks. Do not log routine edits.
-```
-
-```text
-Use $gapfinder for merge readiness.
-Explain what changed, why, behavior preserved, behavior changed, risky paths touched, verification performed, tests missing, rollback plan, reviewer checklist, and remaining risk. Add a scenario quiz only if it would help me understand the change before merge.
-```
-
 ## Combined Workflows
 
 ```text
 Use $gapfinder, then continue into $risk-first-plan if the unknowns pass finds architecture-changing decisions.
-If the plan is straightforward after inspection, proceed with implementation and record notes only for meaningful deviations.
+If the plan is straightforward after inspection, proceed with implementation and verify the result.
 ```
 
 ```text
