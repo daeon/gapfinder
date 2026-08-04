@@ -6,11 +6,11 @@ Gapfinder improves judgment without adding ceremony. Use it when the cost of bei
 
 | Situation | Skill |
 |---|---|
-| Non-trivial work, unfamiliar territory, hidden assumptions, or merge-readiness | `$gapfinder` |
+| Non-trivial work, unfamiliar territory, or hidden assumptions | `$gapfinder` |
 | A plan, migration, refactor, public API, data model, or PR-sized brief needs decisions up front | `$risk-first-plan` |
 | Visual design, UX flow, architecture style, or behavior is easier to choose from examples | `$prototype-probe` |
 
-The unknowns pass, high-impact-question filter, implementation notes, and completion explainer are patterns inside `$gapfinder`, not standalone commands.
+The unknowns pass and high-impact-question filter are patterns inside `$gapfinder`, not standalone commands.
 
 ## Standalone Or EngineeringTeam-Integrated
 
@@ -51,30 +51,27 @@ Document assumptions afterward.
 1. `$gapfinder` for the smallest useful unknowns pass
 2. `$prototype-probe` only if concrete options will clarify the decision
 3. `$risk-first-plan` when the work needs an explicit plan
-4. Implement with conservative defaults and record material deviations in Gapfinder notes when useful
-5. `$gapfinder` merge-readiness explainer
+4. Implement with conservative defaults and verify the result.
 
 ### UI Or Product Ambiguity
 
 1. `$prototype-probe`
 2. User reaction or selected direction
 3. `$risk-first-plan`
-4. Implementation
-5. `$gapfinder` merge-readiness explainer
+4. Implementation and verification
 
 ### Debugging Or Incident Follow-Up
 
 1. `$gapfinder` unknowns pass
 2. Investigate evidence and falsify risky assumptions
 3. `$risk-first-plan` for the fix
-4. Implement and record material deviations in Gapfinder notes
-5. `$gapfinder` merge-readiness explainer
+4. Implement and verify the result
 
 ### Handoff
 
-1. Read existing notes and diffs
+1. Read existing diffs, tests, and verification evidence
 2. `$gapfinder` to normalize assumptions, discoveries, and remaining risk
-3. `$gapfinder` to package what happened for the next reviewer or session
+3. Report the next action and any follow-up
 
 ## Output Quality Bar
 
@@ -93,5 +90,3 @@ A good discovery output should make the next move easier. It should answer:
 - Asking low-impact preference questions
 - Creating a long plan for a tiny change
 - Treating prototypes as production-ready
-- Logging every edit instead of meaningful deviations
-- Writing a final explainer without checking tests or changed behavior
