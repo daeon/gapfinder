@@ -1,4 +1,0 @@
-interface:
-  display_name: "Risk First Implementation Plan"
-  short_description: "Plan around decisions likely to change"
-  default_prompt: "Use $risk-first-implementation-plan to draft an implementation plan that leads with risky decisions."

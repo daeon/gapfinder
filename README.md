@@ -1,92 +1,79 @@
-# Unknowns-First Agent Skills
+# Gapfinder Agent Skills
 
-This workspace contains one unified Codex skill pack inspired by the "map vs territory" workflow for agentic work. The core idea is simple: before, during, and after implementation, identify the assumptions that would become expensive if discovered late.
+Gapfinder is a lean Codex skill pack for finding assumptions that become expensive when discovered late. It routes non-trivial work through the smallest useful discovery, question, prototype, planning, implementation, or review pattern without turning routine edits into ceremony.
 
 ## What Is Here
 
-- `skills/` is the canonical install-ready skill directory.
-- `docs/sample-prompts.md` contains copy-ready prompts for common workflows.
-- `docs/usage-playbook.md` explains how the skills flow together without overloading routine tasks.
-- `docs/package-review.md` records what was harvested from the original imported zip package.
-- `unknowns-first-skills-install-ready.zip` is the original source package kept for reference.
+- `skills/` is the only canonical install-ready directory.
+- `skills/gapfinder` contains the consolidated workflow and its inline patterns.
+- `skills/risk-first-plan` is the dedicated decision-first planning skill.
+- `skills/prototype-probe` is the optional concrete-options skill.
+- `docs/sample-prompts.md` contains copy-ready prompts.
+- `docs/usage-playbook.md` explains how the three skills work together.
+- `docs/package-review.md` records the consolidation and migration decisions.
+- The ZIP files are historical source archives only; do not install them alongside the current folders.
 
 ## Skill Flow
 
 ```mermaid
 flowchart LR
-    A["$unknowns-first"] --> B{"Which phase?"}
-    B --> C["$unknowns-blindspot-pass"]
-    B --> D["$architecture-interview"]
-    B --> E["$prototype-reference-probe"]
-    B --> F["$risk-first-implementation-plan"]
-    F --> G["$implementation-notes-log"]
-    G --> H["$change-explainer-quiz"]
-    C --> D
-    D --> E
-    D --> F
-    E --> F
+    A["$gapfinder"] --> B{"Smallest useful phase"}
+    B --> C["Inline unknowns pass"]
+    B --> D["Inline high-impact question"]
+    B --> E["$prototype-probe"]
+    B --> F["$risk-first-plan"]
+    F --> G["Optional implementation notes"]
+    G --> H["Inline merge-readiness explainer"]
 ```
 
 ## Canonical Skills
 
 | Skill | Use When |
 |---|---|
-| `$unknowns-first` | You want the workflow routed through the smallest useful phase. |
-| `$unknowns-blindspot-pass` | You are starting unfamiliar, ambiguous, risky, or high-leverage work. |
-| `$architecture-interview` | A high-impact ambiguity could change architecture, lifecycle, API, tests, rollback, security, or production risk. |
-| `$prototype-reference-probe` | You need options, mockups, references, or concrete artifacts before implementation. |
-| `$risk-first-implementation-plan` | You want a plan that leads with decisions likely to change. |
-| `$implementation-notes-log` | You are coding through uncertainty and need a durable record of deviations. |
-| `$change-explainer-quiz` | You finished work and need a reviewer-ready explanation or comprehension check. |
+| `$gapfinder` | You need the smallest useful discovery phase, implementation notes, or merge-readiness explanation. |
+| `$risk-first-plan` | You need a plan led by decisions likely to change the architecture, data, interfaces, UX, or behavior. |
+| `$prototype-probe` | You need concrete options, references, mockups, or disposable prototypes before implementation. |
+
+The blindspot pass, architecture-question filter, implementation-notes pattern, and change explainer are intentionally consolidated into `$gapfinder`; they are not separate installable skills.
 
 ## Fast Start
 
 For most non-trivial work:
 
 ```text
-Use $unknowns-first.
+Use $gapfinder.
+Route this through the smallest useful phase. Find what could make the first attempt fail, ask only architecture-changing questions, and proceed with conservative defaults.
 Task: ...
 ```
 
-For a new unfamiliar task:
+For a decision-heavy implementation:
 
 ```text
-Use $unknowns-blindspot-pass before implementation.
+Use $gapfinder, then $risk-first-plan if the work needs an explicit plan.
+Record only material deviations during implementation and finish with behavior preserved, behavior changed, verification, and remaining risk.
 Task: ...
 ```
 
-For a risky implementation:
+For concrete alternatives:
 
 ```text
-Use $risk-first-implementation-plan, then implement with $implementation-notes-log.
-Proceed with conservative defaults unless the ambiguity is destructive, security-sensitive, production-impacting, architecture-changing, or irreversible.
+Use $prototype-probe before wiring the production behavior.
+Create several meaningfully different options and explain what each optimizes for.
 Task: ...
-```
-
-For review:
-
-```text
-Use $change-explainer-quiz to explain the diff, identify behavior changed vs preserved, list verification, and quiz me before merge.
 ```
 
 ## Installation
 
-Copy the skill folders under `skills/` into your Codex skills directory, usually:
+Copy only the three skill folders into your Codex skills directory:
 
-```text
-C:\Users\Damon\.codex\skills
+```powershell
+Copy-Item -Recurse -Force .\skills\gapfinder, .\skills\risk-first-plan, .\skills\prototype-probe C:\Users\Damon\.codex\skills
 ```
 
-Do not copy `skills/README.md` as a skill. It is just the directory guide.
+Do not copy `skills/README.md`, `docs/`, or the ZIP archives as skills. Restart or open a new Codex session so skill discovery refreshes.
 
-## Design Notes
-
-The pack is unified under `skills/`, but the skills remain split by phase so each one has a clean trigger. `$unknowns-first` is the orchestrator; the other skills are tactical phase skills.
-
-The original zip and extracted review material were used as source material, not as a second install track.
+When upgrading an older phase-split install, remove the retired standalone phase folders before restarting; the consolidated skill replaces them.
 
 ## EngineeringTeam Integration
 
-Standalone usage is unchanged: install these skills and invoke `$unknowns-first` or a phase skill directly when you want unknowns-first routing.
-
-When used alongside EngineeringTeam, gapfinder should be treated as an optional pre-intake unknowns layer. EngineeringTeam remains the primary router, owns risk/autonomy classification, and keeps its existing artifact system. Gapfinder-style outputs should map into EngineeringTeam artifacts such as Intake, Alignment Audit, Evidence Ledger, Implementation Gate, Run Ledger, Verification Report, and Final Report instead of creating a parallel workflow.
+Gapfinder can be used as an optional pre-intake ambiguity layer. EngineeringTeam remains the primary router and owns risk/autonomy classification, specialist selection, implementation gates, verification, and final reporting. Feed Gapfinder findings into EngineeringTeam's existing artifacts; do not create duplicate Intake, Alignment Audit, Evidence Ledger, Run Ledger, Verification Report, or Final Report artifacts.

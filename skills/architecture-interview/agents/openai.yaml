@@ -1,5 +1,0 @@
-interface:
-  display_name: "Architecture Interview"
-  short_description: "Ask only high-impact clarification questions"
-  default_prompt: "Use $architecture-interview to ask the one highest-impact question before proceeding."
-

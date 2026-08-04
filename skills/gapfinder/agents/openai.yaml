@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gapfinder"
+  short_description: "Find expensive unknowns early"
+  default_prompt: "Use $gapfinder to find expensive unknowns early and route this task through only the smallest useful phase."
