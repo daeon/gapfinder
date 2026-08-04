@@ -64,15 +64,63 @@ Task: ...
 
 ## Installation
 
-Copy only the three skill folders into your Codex skills directory:
+From the repository root, create your Codex skills directory and copy only the three active skill folders:
 
 ```powershell
-Copy-Item -Recurse -Force .\skills\gapfinder, .\skills\risk-first-plan, .\skills\prototype-probe C:\Users\Damon\.codex\skills
+$skillsDir = Join-Path $env:USERPROFILE '.codex\skills'
+New-Item -Path $skillsDir -ItemType Directory -Force | Out-Null
+Copy-Item -Path @(
+    '.\skills\gapfinder'
+    '.\skills\risk-first-plan'
+    '.\skills\prototype-probe'
+) -Destination $skillsDir -Recurse -Force
 ```
 
 Do not copy `skills/README.md`, `docs/`, or the ZIP archives as skills. Restart or open a new Codex session so skill discovery refreshes.
 
-When upgrading an older phase-split install, remove the retired standalone phase folders before restarting; the consolidated skill replaces them.
+### Upgrading From The Phase-Split Pack
+
+After copying the three active skills, remove these retired folders from your Codex skills directory so duplicate triggers do not remain:
+
+- `unknowns-first`
+- `unknowns-blindspot-pass`
+- `architecture-interview`
+- `implementation-notes-log`
+- `change-explainer-quiz`
+- `prototype-reference-probe`
+- `risk-first-implementation-plan`
+
+The following PowerShell lists only the retired folders that currently exist. Review the printed paths before running the removal loop:
+
+```powershell
+$skillsDir = Join-Path $env:USERPROFILE '.codex\skills'
+$legacySkills = @(
+    'unknowns-first'
+    'unknowns-blindspot-pass'
+    'architecture-interview'
+    'implementation-notes-log'
+    'change-explainer-quiz'
+    'prototype-reference-probe'
+    'risk-first-implementation-plan'
+)
+
+$legacyPaths = foreach ($name in $legacySkills) {
+    $path = Join-Path $skillsDir $name
+    if (Test-Path -LiteralPath $path) {
+        $path
+    }
+}
+
+$legacyPaths
+```
+
+After reviewing the output, remove only those resolved paths:
+
+```powershell
+foreach ($path in $legacyPaths) {
+    Remove-Item -LiteralPath $path -Recurse -Force
+}
+```
 
 ## EngineeringTeam Integration
 
